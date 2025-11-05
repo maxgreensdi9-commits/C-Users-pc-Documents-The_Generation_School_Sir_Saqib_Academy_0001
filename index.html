@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Generation School & Sir Saqib Academy - Admissions Open</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #1a5276;
+            --secondary: #3498db;
+            --accent: #f39c12;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #27ae60;
+            --facebook: #3b5998;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo-tagline {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 82, 118, 0.8), rgba(52, 152, 219, 0.8)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 5rem 0;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-button:hover {
+            background-color: #e67e22;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent);
+            margin: 10px auto;
+        }
+
+        /* Schools Section */
+        .schools-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+
+        .school-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            flex: 1 1 300px;
+            max-width: 500px;
+            transition: transform 0.3s;
+        }
+
+        .school-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .school-header {
+            background: var(--primary);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .school-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .school-body {
+            padding: 1.5rem;
+        }
+
+        .program-list {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        .program-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+
+        .program-list li:before {
+            content: '✓';
+            color: var(--success);
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        /* Features Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        /* News Section */
+        .news-section {
+            background-color: #f8f9fa;
+        }
+
+        .news-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .news-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .news-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .news-title {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .news-date {
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        .news-body {
+            padding: 1.5rem;
+        }
+
+        .news-content {
+            margin-bottom: 1rem;
+        }
+
+        .news-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 1rem;
+        }
+
+        .news-tag {
+            background: #eef7ff;
+            color: var(--secondary);
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 0.8rem;
+        }
+
+        .news-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--facebook);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .news-link:hover {
+            color: var(--primary);
+        }
+
+        .news-link i {
+            margin-right: 5px;
+        }
+
+        .news-media {
+            margin: 1rem 0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .news-media img, .news-media video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .contact-info {
+            flex: 1 1 300px;
+            background: var(--primary);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .contact-details {
+            list-style: none;
+        }
+
+        .contact-details li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-details li i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        .contact-form {
+            flex: 1 1 300px;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+
+        .submit-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #e67e22;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column {
+            flex: 1 1 200px;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            color: var(--accent);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--accent);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 1rem;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .social-link:hover {
+            background: var(--accent);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* AI Voice Assistant */
+        .voice-assistant {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .voice-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+        }
+
+        .voice-btn:hover {
+            background: var(--secondary);
+            transform: scale(1.1);
+        }
+
+        .voice-btn.listening {
+            background: var(--accent);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .voice-panel {
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            width: 300px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+            padding: 1.5rem;
+            display: none;
+        }
+
+        .voice-panel.active {
+            display: block;
+        }
+
+        .voice-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .voice-title {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .voice-close {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: #777;
+        }
+
+        .voice-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .voice-control-btn {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .voice-control-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .voice-status {
+            text-align: center;
+            padding: 10px;
+            background: #f5f5f5;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .voice-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .voice-action-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .voice-read {
+            background: var(--success);
+            color: white;
+        }
+
+        .voice-stop {
+            background: #e74c3c;
+            color: white;
+        }
+
+        /* Text-to-speech highlight */
+        .reading {
+            background-color: #fff9c4;
+            transition: background-color 0.3s;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                margin-top: 1rem;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            nav ul li {
+                margin-left: 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 1rem;
+                right: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .voice-panel {
+                width: 280px;
+                right: -20px;
+            }
+        }
+
+        /* Animation classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s, transform 0.5s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div>
+                    <div class="logo-text">The Generation School</div>
+                    <div class="logo-tagline">Future Begins Here</div>
+                </div>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#schools">Our Schools</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#news">News & Updates</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#" class="cta-button">Apply Now</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>ADMISSIONS OPEN Session 2024–25</h1>
+            <p>Providing quality education within our cultural framework to produce intellectuals with high moral values.</p>
+            <a href="#contact" class="cta-button">Enroll Now <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <!-- Schools Section -->
+    <section id="schools">
+        <div class="container">
+            <h2 class="section-title">Our Educational Institutions</h2>
+            <div class="schools-container">
+                <!-- The Generation School Card -->
+                <div class="school-card fade-in">
+                    <div class="school-header">
+                        <h3>THE GENERATION SCHOOL</h3>
+                        <p>Montessori to Matric / O-Level</p>
+                    </div>
+                    <div class="school-body">
+                        <h4>VISION</h4>
+                        <p>We aim at providing quality and meaningful education of international standards within our culture framework and to produce intellectual people in terms of high moral values.</p>
+                        
+                        <h4>MISSION</h4>
+                        <p>To guide people in providing both worldly and Islamic education to their children so as to succeed in this world and in the hereafter.</p>
+                        
+                        <h4>PROGRAMS</h4>
+                        <ul class="program-list">
+                            <li>Montessori Program</li>
+                            <li>Primary Education</li>
+                            <li>Matriculation</li>
+                            <li>O-Levels</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Sir Saqib Academy Card -->
+                <div class="school-card fade-in">
+                    <div class="school-header" style="background: var(--secondary);">
+                        <h3>SIR SAQIB ACADEMY</h3>
+                        <p>Evening Programs & Home Tuition</p>
+                    </div>
+                    <div class="school-body">
+                        <h4>CLASSES OFFERED</h4>
+                        <ul class="program-list">
+                            <li>Play Group to Grade VIII</li>
+                            <li>O-Level | IX/X | XI/XII</li>
+                            <li>B.COM</li>
+                        </ul>
+                        
+                        <h4>STREAMS</h4>
+                        <ul class="program-list">
+                            <li>Science</li>
+                            <li>Arts</li>
+                            <li>Commerce</li>
+                            <li>Computer</li>
+                            <li>Pre-Medical</li>
+                            <li>Pre-Engineering</li>
+                        </ul>
+                        
+                        <h4>ADDITIONAL PROGRAMS</h4>
+                        <ul class="program-list">
+                            <li>Qur'an Classes</li>
+                            <li>English Language</li>
+                            <li>Computer Classes</li>
+                        </ul>
+                        
+                        <p><strong>Timing:</strong> 03:30 PM to 08:00 PM</p>
+                        <p><strong>Home Tuition Facility Available</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" style="background: #f0f7ff;">
+        <div class="container">
+            <h2 class="section-title">Important Features</h2>
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-quran"></i>
+                    </div>
+                    <h3>Qur'anic Education</h3>
+                    <p>Comprehensive Islamic education in light of Qur'an & Hadith for spiritual development.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h3>Tarbiyat and Character Building</h3>
+                    <p>Focus on moral values and character development alongside academic excellence.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Holistic Education</h3>
+                    <p>Balanced approach to education that develops intellectual, physical, and emotional faculties.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-running"></i>
+                    </div>
+                    <h3>Physical Activities</h3>
+                    <p>Regular sports and physical education to ensure all-round development of students.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-friends"></i>
+                    </div>
+                    <h3>Student Focus Approach</h3>
+                    <p>Individual attention and personalized learning plans for each student.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-book-reader"></i>
+                    </div>
+                    <h3>Reading & Writing Skills</h3>
+                    <p>Special emphasis on developing strong communication and comprehension skills.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3>Scholarship Programme</h3>
+                    <p>Financial assistance for deserving and talented students to ensure equal opportunities.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h3>Qualified Teachers</h3>
+                    <p>Professional trained qualified teachers and staff dedicated to student success.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section id="news" class="news-section">
+        <div class="container">
+            <h2 class="section-title">News & Updates</h2>
+            <div class="news-container">
+                <!-- News Item 1 -->
+                <div class="news-card fade-in">
+                    <div class="news-header">
+                        <h3 class="news-title">Proud Moment for The Generation School! 🎉</h3>
+                        <div class="news-date">March 15, 2025</div>
+                    </div>
+                    <div class="news-body">
+                        <div class="news-content">
+                            <p>Alhamdulillah! Our SSC Part I students have made us proud once again — 90% of our students have successfully cleared their exams! 🏆📚</p>
+                            <p>Their hard work, dedication, and our teachers' guidance have truly paid off. 🌟</p>
+                            <p>Congratulations to all the shining stars and their proud parents! ✨</p>
+                        </div>
+                        <div class="news-tags">
+                            <span class="news-tag">#TheGenerationSchool</span>
+                            <span class="news-tag">#ProudMoment</span>
+                            <span class="news-tag">#SSCResult</span>
+                            <span class="news-tag">#HardWorkPaysOff</span>
+                            <span class="news-tag">#successstory2025</span>
+                        </div>
+                        <a href="https://www.facebook.com/share/p/19bZ7hYz8n/" target="_blank" class="news-link">
+                            <i class="fab fa-facebook"></i> View on Facebook
+                        </a>
+                    </div>
+                </div>
+
+                <!-- News Item 2 -->
+                <div class="news-card fade-in">
+                    <div class="news-header">
+                        <h3 class="news-title">Today's Activity 🎨</h3>
+                        <div class="news-date">March 10, 2025</div>
+                    </div>
+                    <div class="news-body">
+                        <div class="news-content">
+                            <p>Children of PG were engaged in a cotton bud activity; they worked very enthusiastically while playing and enjoying themselves. 🎈✨</p>
+                        </div>
+                        <div class="news-media">
+                            <img src="https://images.unsplash.com/photo-1516627145497-ae69578cfc06?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Children activity">
+                        </div>
+                        <a href="https://www.facebook.com/reel/719089471192696" target="_blank" class="news-link">
+                            <i class="fab fa-facebook"></i> Watch Reel on Facebook
+                        </a>
+                    </div>
+                </div>
+
+                <!-- News Item 3 -->
+                <div class="news-card fade-in">
+                    <div class="news-header">
+                        <h3 class="news-title">Parent-Teacher Meeting 2025 | The Generation School 🤝</h3>
+                        <div class="news-date">February 28, 2025</div>
+                    </div>
+                    <div class="news-body">
+                        <div class="news-content">
+                            <p>A successful PTM was held at The Generation School, where our dedicated teachers and supportive parents came together to discuss students' academic progress and overall development. 📚✨</p>
+                            <p>These moments reflect our strong parent-school partnership — working hand in hand for the betterment of every child's future. 🌟</p>
+                        </div>
+                        <div class="news-tags">
+                            <span class="news-tag">#TheGenerationSchool</span>
+                            <span class="news-tag">#PTM2025</span>
+                            <span class="news-tag">#ParentTeacherMeeting</span>
+                            <span class="news-tag">#SchoolEvents</span>
+                            <span class="news-tag">#TogetherWeGrow</span>
+                        </div>
+                        <a href="https://www.facebook.com/reel/585314194602760" target="_blank" class="news-link">
+                            <i class="fab fa-facebook"></i> Watch Reel on Facebook
+                        </a>
+                    </div>
+                </div>
+
+                <!-- News Item 4 -->
+                <div class="news-card fade-in">
+                    <div class="news-header">
+                        <h3 class="news-title">Activity Highlight: Addition through Pictures</h3>
+                        <div class="news-date">February 20, 2025</div>
+                    </div>
+                    <div class="news-body">
+                        <div class="news-content">
+                            <p>Today, our little learners practiced Addition through Pictures to make math fun and easy to understand. Children enjoyed solving sums using visual aids, and we captured some wonderful moments! 💕💖</p>
+                        </div>
+                        <div class="news-media">
+                            <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Children learning math">
+                        </div>
+                        <a href="https://www.facebook.com/reel/646592781628093" target="_blank" class="news-link">
+                            <i class="fab fa-facebook"></i> Watch Reel on Facebook
+                        </a>
+                    </div>
+                </div>
+
+                <!-- News Item 5 -->
+                <div class="news-card fade-in">
+                    <div class="news-header">
+                        <h3 class="news-title">Facebook Milestone 🎉</h3>
+                        <div class="news-date">February 15, 2025</div>
+                    </div>
+                    <div class="news-body">
+                        <div class="news-content">
+                            <p>I got over 50 reactions on my posts last week! Thanks everyone for your support! 🙏</p>
+                        </div>
+                        <a href="https://www.facebook.com/100092010537424/videos/pcb.751244901285854/1126756649542542" target="_blank" class="news-link">
+                            <i class="fab fa-facebook"></i> View on Facebook
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Get In Touch</h3>
+                    <ul class="contact-details">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>Address:</strong><br>
+                                C-44, Meroora Goth, Near Chapel Suncity,<br>
+                                Memon Hospital Road, Karachi.
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone-alt"></i>
+                            <div>
+                                <strong>Phone/WhatsApp:</strong><br>
+                                0318-2477118 (Sir Saqib Airy)
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <strong>Office Hours:</strong><br>
+                                Monday - Saturday: 8:00 AM - 3:00 PM<br>
+                                Evening Academy: 3:30 PM - 8:00 PM
+                            </div>
+                        </li>
+                    </ul>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/share/p/19bZ7hYz8n/" target="_blank" class="social-link">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Send Us a Message</h3>
+                    <form id="admissionForm">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="interest">Interested In</label>
+                            <select id="interest" class="form-control" required>
+                                <option value="">Select Program</option>
+                                <option value="generation-school">The Generation School</option>
+                                <option value="saqib-academy">Sir Saqib Academy</option>
+                                <option value="home-tuition">Home Tuition</option>
+                                <option value="quran-classes">Qur'an Classes</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" class="form-control" rows="4"></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Submit Inquiry</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-column">
+                    <h3>The Generation School</h3>
+                    <p>Providing quality and meaningful education of international standards within our culture framework.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#schools">Our Schools</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#news">News & Updates</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Programs</h3>
+                    <ul>
+                        <li><a href="#">Montessori</a></li>
+                        <li><a href="#">Matriculation</a></li>
+                        <li><a href="#">O-Levels</a></li>
+                        <li><a href="#">Evening Academy</a></li>
+                        <li><a href="#">Home Tuition</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> C-44, Meroora Goth, Karachi</li>
+                        <li><i class="fas fa-phone"></i> 0318-2477118</li>
+                        <li><i class="fas fa-envelope"></i> info@generationschool.edu.pk</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2024 The Generation School & Sir Saqib Academy. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI Voice Assistant -->
+    <div class="voice-assistant">
+        <button class="voice-btn" id="voiceAssistantBtn">
+            <i class="fas fa-microphone"></i>
+        </button>
+        <div class="voice-panel" id="voicePanel">
+            <div class="voice-header">
+                <div class="voice-title">AI Voice Assistant</div>
+                <button class="voice-close" id="voiceCloseBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="voice-controls">
+                <button class="voice-control-btn" id="voiceMaleBtn">Male Voice</button>
+                <button class="voice-control-btn active" id="voiceFemaleBtn">Female Voice</button>
+            </div>
+            <div class="voice-status" id="voiceStatus">
+                Click "Read Content" to start
+            </div>
+            <div class="voice-actions">
+                <button class="voice-action-btn voice-read" id="voiceReadBtn">Read Content</button>
+                <button class="voice-action-btn voice-stop" id="voiceStopBtn">Stop</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const nav = document.getElementById('mainNav');
+            nav.style.display = nav.style.display === 'block' ? 'none' : 'block';
+        });
+
+        // Form Submission
+        document.getElementById('admissionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your inquiry! We will contact you soon.');
+            this.reset();
+        });
+
+        // Scroll Animation
+        function checkVisibility() {
+            const elements = document.querySelectorAll('.fade-in');
+            elements.forEach(element => {
+                const position = element.getBoundingClientRect();
+                if (position.top < window.innerHeight - 100) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', checkVisibility);
+        window.addEventListener('load', checkVisibility);
+
+        // Smooth Scrolling for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    if (window.innerWidth <= 768) {
+                        document.getElementById('mainNav').style.display = 'none';
+                    }
+                }
+            });
+        });
+
+        // AI Voice Assistant
+        const voiceAssistantBtn = document.getElementById('voiceAssistantBtn');
+        const voicePanel = document.getElementById('voicePanel');
+        const voiceCloseBtn = document.getElementById('voiceCloseBtn');
+        const voiceMaleBtn = document.getElementById('voiceMaleBtn');
+        const voiceFemaleBtn = document.getElementById('voiceFemaleBtn');
+        const voiceReadBtn = document.getElementById('voiceReadBtn');
+        const voiceStopBtn = document.getElementById('voiceStopBtn');
+        const voiceStatus = document.getElementById('voiceStatus');
+
+        let isSpeaking = false;
+        let currentVoice = 'female';
+        let speechSynthesis = window.speechSynthesis;
+        let currentUtterance = null;
+
+        // Toggle voice panel
+        voiceAssistantBtn.addEventListener('click', function() {
+            voicePanel.classList.toggle('active');
+        });
+
+        // Close voice panel
+        voiceCloseBtn.addEventListener('click', function() {
+            voicePanel.classList.remove('active');
+            if (isSpeaking) {
+                stopSpeaking();
+            }
+        });
+
+        // Set male voice
+        voiceMaleBtn.addEventListener('click', function() {
+            voiceMaleBtn.classList.add('active');
+            voiceFemaleBtn.classList.remove('active');
+            currentVoice = 'male';
+            voiceStatus.textContent = 'Male voice selected';
+        });
+
+        // Set female voice
+        voiceFemaleBtn.addEventListener('click', function() {
+            voiceFemaleBtn.classList.add('active');
+            voiceMaleBtn.classList.remove('active');
+            currentVoice = 'female';
+            voiceStatus.textContent = 'Female voice selected';
+        });
+
+        // Read content
+        voiceReadBtn.addEventListener('click', function() {
+            if (isSpeaking) {
+                stopSpeaking();
+            } else {
+                startSpeaking();
+            }
+        });
+
+        // Stop speaking
+        voiceStopBtn.addEventListener('click', function() {
+            stopSpeaking();
+        });
+
+        function startSpeaking() {
+            if (isSpeaking) return;
+            
+            isSpeaking = true;
+            voiceReadBtn.textContent = 'Pause Reading';
+            voiceAssistantBtn.classList.add('listening');
+            voiceStatus.textContent = 'Reading content...';
+            
+            // Get all text content from the page
+            const content = getPageContent();
+            
+            // Create speech synthesis utterance
+            currentUtterance = new SpeechSynthesisUtterance(content);
+            
+            // Set voice properties based on selection
+            currentUtterance.rate = 0.9;
+            currentUtterance.pitch = currentVoice === 'male' ? 0.8 : 1.2;
+            currentUtterance.volume = 1;
+            
+            // Find available voices
+            const voices = speechSynthesis.getVoices();
+            if (voices.length > 0) {
+                // Try to find a voice that matches the selected gender
+                const preferredVoice = voices.find(voice => {
+                    return currentVoice === 'male' ? 
+                        voice.name.toLowerCase().includes('male') || voice.name.toLowerCase().includes('deep') :
+                        voice.name.toLowerCase().includes('female') || voice.name.toLowerCase().includes('samantha');
+                });
+                
+                if (preferredVoice) {
+                    currentUtterance.voice = preferredVoice;
+                }
+            }
+            
+            // Highlight text as it's being read
+            currentUtterance.onboundary = function(event) {
+                highlightText(event.charIndex, event.charLength);
+            };
+            
+            // Handle when speech ends
+            currentUtterance.onend = function() {
+                stopSpeaking();
+                voiceStatus.textContent = 'Reading completed';
+            };
+            
+            // Start speaking
+            speechSynthesis.speak(currentUtterance);
+        }
+
+        function stopSpeaking() {
+            if (currentUtterance) {
+                speechSynthesis.cancel();
+            }
+            isSpeaking = false;
+            voiceReadBtn.textContent = 'Read Content';
+            voiceAssistantBtn.classList.remove('listening');
+            voiceStatus.textContent = 'Reading stopped';
+            removeHighlight();
+        }
+
+        function getPageContent() {
+            // Get main content sections
+            const sections = [
+                document.querySelector('.hero'),
+                document.getElementById('schools'),
+                document.getElementById('features'),
+                document.getElementById('news'),
+                document.getElementById('contact')
+            ];
+            
+            let content = '';
+            
+            sections.forEach(section => {
+                if (section) {
+                    // Get text from headings and paragraphs, exclude navigation and buttons
+                    const elements = section.querySelectorAll('h1, h2, h3, h4, h5, h6, p');
+                    elements.forEach(element => {
+                        if (!element.closest('nav') && !element.classList.contains('cta-button')) {
+                            content += element.textContent + '. ';
+                        }
+                    });
+                }
+            });
+            
+            return content;
+        }
+
+        function highlightText(charIndex, charLength) {
+            // This is a simplified implementation
+            // In a real scenario, you would need more complex text mapping
+            removeHighlight();
+            
+            // Find the currently active section and highlight it
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                const rect = section.getBoundingClientRect();
+                if (rect.top < window.innerHeight / 2 && rect.bottom > window.innerHeight / 2) {
+                    section.style.backgroundColor = '#fff9c4';
+                    section.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            });
+        }
+
+        function removeHighlight() {
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                section.style.backgroundColor = '';
+            });
+        }
+
+        // Initialize voices when they are loaded
+        speechSynthesis.onvoiceschanged = function() {
+            // Voices are now available
+            const voices = speechSynthesis.getVoices();
+            if (voices.length > 0) {
+                voiceStatus.textContent = 'Voice assistant ready';
+            }
+        };
+    </script>
+</body>
+</html>
